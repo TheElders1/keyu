@@ -8,7 +8,7 @@ const products = [
     slug: "oversized-vintage-tee",
     name: "Oversized Vintage Tee",
     description:
-      "A relaxed, oversized fit tee with a vintage wash. Pairs well with joggers or jeans for an easy streetwear look.",
+      "A heavyweight cotton tee cut generously oversized and finished with a vintage wash for a lived-in look from day one. Drops easily over joggers or jeans for an effortless streetwear fit that only gets better with washing.",
     material: "100% heavyweight cotton (240gsm)",
     sizeGuide: "Runs true to size. Size up for an extra baggy fit.",
     price: 32000,
@@ -28,7 +28,7 @@ const products = [
     slug: "essential-pullover-hoodie",
     name: "Essential Pullover Hoodie",
     description:
-      "Heavyweight fleece hoodie with a boxy fit, dropped shoulders and a soft brushed interior.",
+      "A heavyweight fleece hoodie built for cold Harmattan mornings, with dropped shoulders, a boxy fit, and a soft brushed interior that keeps its warmth wash after wash. The kind of hoodie you reach for first, whether you're layering up or wearing it alone.",
     material: "80% cotton, 20% polyester fleece",
     sizeGuide: "Oversized fit. True to size for a relaxed look.",
     price: 45000,
@@ -48,7 +48,7 @@ const products = [
     slug: "straight-fit-cargo-trousers",
     name: "Straight Fit Cargo Trousers",
     description:
-      "Utility-inspired cargo trousers with multiple pockets and an adjustable waist.",
+      "Utility-inspired cargo trousers cut from durable cotton twill, with multiple pockets built for actually carrying things and an adjustable waist for a fit that holds all day. Straight through the leg, easy to dress up or down.",
     material: "Cotton twill",
     sizeGuide: "True to size. Check waist measurement in size guide.",
     price: 38000,
@@ -65,7 +65,8 @@ const products = [
   {
     slug: "classic-slim-jeans",
     name: "Classic Slim Jeans",
-    description: "Stretch denim slim jeans that hold their shape all day.",
+    description:
+      "Slim-fit stretch denim that moves with you and holds its shape through a full day on your feet. A wardrobe staple that goes from the office to the weekend without missing a step.",
     material: "98% cotton, 2% elastane",
     sizeGuide: "Slim through the hip and thigh. Size up for a relaxed fit.",
     price: 30000,
@@ -82,7 +83,8 @@ const products = [
   {
     slug: "varsity-bomber-jacket",
     name: "Varsity Bomber Jacket",
-    description: "Bold varsity bomber jacket with ribbed cuffs and hem.",
+    description:
+      "A bold varsity bomber with ribbed cuffs and hem for a snug, structured fit over any outfit. Statement outerwear that layers cleanly over a hoodie or tee without adding bulk.",
     material: "Polyester shell, cotton-blend lining",
     sizeGuide: "True to size.",
     price: 65000,
@@ -99,7 +101,8 @@ const products = [
   {
     slug: "canvas-low-top-sneakers",
     name: "Canvas Low-Top Sneakers",
-    description: "Everyday canvas sneakers with a cushioned footbed.",
+    description:
+      "Everyday canvas sneakers with a cushioned footbed built for hours on your feet, from commute to campus. A clean, low-top silhouette that pairs with practically everything in your closet.",
     material: "Canvas upper, rubber sole",
     sizeGuide: "Order your usual shoe size.",
     price: 27000,
@@ -116,7 +119,8 @@ const products = [
   {
     slug: "logo-strap-crossbody-bag",
     name: "Logo Strap Crossbody Bag",
-    description: "Compact crossbody bag with adjustable strap and zip pockets.",
+    description:
+      "A compact crossbody in vegan leather, with an adjustable strap and zip pockets sized for your phone, cards, and keys. Structured enough to hold its shape, light enough to forget you're wearing it.",
     material: "Vegan leather",
     sizeGuide: "One size.",
     price: 22000,
