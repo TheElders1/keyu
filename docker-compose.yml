@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: tumbler
+      POSTGRES_PASSWORD: tumbler
+      POSTGRES_DB: tumbler_stores
+    ports:
+      - "5432:5432"
+    volumes:
+      - tumbler_db_data:/var/lib/postgresql/data
+
+volumes:
+  tumbler_db_data:

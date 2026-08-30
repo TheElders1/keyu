@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sans: ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  @apply bg-white text-neutral-900;
+}
+
+.container-page {
+  @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+}
+
+.btn {
+  @apply inline-flex items-center justify-center rounded-md px-5 py-2.5 text-sm font-semibold transition-colors disabled:opacity-50 disabled:pointer-events-none;
+}
+
+.btn-primary {
+  @apply btn bg-brand text-white hover:bg-brand-light;
+}
+
+.btn-secondary {
+  @apply btn bg-neutral-100 text-brand hover:bg-neutral-200;
+}
+
+.btn-outline {
+  @apply btn border border-neutral-300 text-brand hover:bg-neutral-50;
+}
+
+.input {
+  @apply block w-full rounded-md border border-neutral-300 px-3 py-2 text-sm focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand;
+}
+
+.label {
+  @apply mb-1 block text-sm font-medium text-neutral-700;
+}
+
+.card {
+  @apply rounded-lg border border-neutral-200 bg-white shadow-sm;
+}
