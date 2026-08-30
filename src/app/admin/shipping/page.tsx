@@ -63,8 +63,9 @@ export default function AdminShippingPage() {
           Enable first-order free shipping
         </label>
         <div>
-          <label className="label">Also free shipping above order amount (₦, optional)</label>
+          <label htmlFor="freeShippingMinOrder" className="label">Also free shipping above order amount (₦, optional)</label>
           <input
+            id="freeShippingMinOrder"
             type="number"
             min={0}
             className="input"
@@ -73,8 +74,9 @@ export default function AdminShippingPage() {
           />
         </div>
         <div>
-          <label className="label">Default Shipping Fee (₦, for states without a custom rate)</label>
+          <label htmlFor="defaultShippingFee" className="label">Default Shipping Fee (₦, for states without a custom rate)</label>
           <input
+            id="defaultShippingFee"
             type="number"
             min={0}
             className="input"
@@ -89,14 +91,14 @@ export default function AdminShippingPage() {
         <h2 className="mb-4 font-semibold">Shipping Fees by State</h2>
         <form onSubmit={addRate} className="mb-4 flex flex-wrap items-end gap-3">
           <div>
-            <label className="label">State</label>
-            <select className="input" value={newRate.state} onChange={(e) => setNewRate({ ...newRate, state: e.target.value })}>
+            <label htmlFor="rate-state" className="label">State</label>
+            <select id="rate-state" className="input" value={newRate.state} onChange={(e) => setNewRate({ ...newRate, state: e.target.value })}>
               {NIGERIAN_STATES.map((s) => <option key={s} value={s}>{s}</option>)}
             </select>
           </div>
           <div>
-            <label className="label">Fee (₦)</label>
-            <input type="number" min={0} className="input w-32" value={newRate.fee} onChange={(e) => setNewRate({ ...newRate, fee: Number(e.target.value) })} />
+            <label htmlFor="rate-fee" className="label">Fee (₦)</label>
+            <input id="rate-fee" type="number" min={0} className="input w-32" value={newRate.fee} onChange={(e) => setNewRate({ ...newRate, fee: Number(e.target.value) })} />
           </div>
           <button type="submit" disabled={savingRate} className="btn-secondary">{savingRate ? "Saving..." : "Set Rate"}</button>
         </form>

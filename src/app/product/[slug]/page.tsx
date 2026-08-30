@@ -38,9 +38,7 @@ export default async function ProductPage({ params }: { params: { slug: string }
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-2">
         <div>
           <div className="relative aspect-square w-full overflow-hidden rounded-lg bg-neutral-100">
-            {product.images[0] && (
-              <Image src={product.images[0]} alt={product.name} fill className="object-cover" priority />
-            )}
+            <Image src={product.images[0] || "/placeholder.png"} alt={product.name} fill className="object-cover" priority />
           </div>
           {product.images.length > 1 && (
             <div className="mt-3 grid grid-cols-4 gap-3">
@@ -89,7 +87,7 @@ export default async function ProductPage({ params }: { params: { slug: string }
               productId={product.id}
               slug={product.slug}
               name={product.name}
-              image={product.images[0] ?? ""}
+              image={product.images[0] || "/placeholder.png"}
               unitPrice={hasDiscount ? product.discountPrice! : product.price}
               sizes={product.sizes}
               colors={product.colors}

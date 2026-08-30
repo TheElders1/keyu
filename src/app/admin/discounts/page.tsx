@@ -82,29 +82,29 @@ export default function AdminDiscountsPage() {
       {showForm && (
         <form onSubmit={handleSubmit} className="card mt-6 max-w-lg space-y-4 p-6">
           <div>
-            <label className="label">Code</label>
-            <input required className="input uppercase" value={form.code} onChange={(e) => setForm({ ...form, code: e.target.value })} placeholder="WELCOME10" />
+            <label htmlFor="disc-code" className="label">Code</label>
+            <input id="disc-code" required className="input uppercase" value={form.code} onChange={(e) => setForm({ ...form, code: e.target.value })} placeholder="WELCOME10" />
           </div>
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="label">Type</label>
-              <select className="input" value={form.type} onChange={(e) => setForm({ ...form, type: e.target.value as "PERCENT" | "FIXED" })}>
+              <label htmlFor="disc-type" className="label">Type</label>
+              <select id="disc-type" className="input" value={form.type} onChange={(e) => setForm({ ...form, type: e.target.value as "PERCENT" | "FIXED" })}>
                 <option value="PERCENT">Percentage (%)</option>
                 <option value="FIXED">Fixed Amount (₦)</option>
               </select>
             </div>
             <div>
-              <label className="label">Value</label>
-              <input required type="number" min={1} className="input" value={form.value} onChange={(e) => setForm({ ...form, value: Number(e.target.value) })} />
+              <label htmlFor="disc-value" className="label">Value</label>
+              <input id="disc-value" required type="number" min={1} className="input" value={form.value} onChange={(e) => setForm({ ...form, value: Number(e.target.value) })} />
             </div>
           </div>
           <div>
-            <label className="label">Minimum Order Amount (₦, optional)</label>
-            <input type="number" min={0} className="input" value={form.minOrderAmount} onChange={(e) => setForm({ ...form, minOrderAmount: e.target.value })} />
+            <label htmlFor="disc-minOrder" className="label">Minimum Order Amount (₦, optional)</label>
+            <input id="disc-minOrder" type="number" min={0} className="input" value={form.minOrderAmount} onChange={(e) => setForm({ ...form, minOrderAmount: e.target.value })} />
           </div>
           <div>
-            <label className="label">Expiry Date (optional)</label>
-            <input type="date" className="input" value={form.expiresAt} onChange={(e) => setForm({ ...form, expiresAt: e.target.value })} />
+            <label htmlFor="disc-expiresAt" className="label">Expiry Date (optional)</label>
+            <input id="disc-expiresAt" type="date" className="input" value={form.expiresAt} onChange={(e) => setForm({ ...form, expiresAt: e.target.value })} />
           </div>
           {error && <p className="text-sm text-red-600">{error}</p>}
           <button type="submit" disabled={saving} className="btn-primary">{saving ? "Saving..." : "Create Code"}</button>

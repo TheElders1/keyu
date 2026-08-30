@@ -76,36 +76,36 @@ export default function AddressesPage() {
       {showForm && (
         <form onSubmit={handleSubmit} className="card mt-6 max-w-lg space-y-4 p-6">
           <div>
-            <label className="label">Label</label>
-            <input className="input" value={form.label} onChange={(e) => setForm({ ...form, label: e.target.value })} />
+            <label htmlFor="addr-label" className="label">Label</label>
+            <input id="addr-label" className="input" value={form.label} onChange={(e) => setForm({ ...form, label: e.target.value })} />
           </div>
           <div>
-            <label className="label">Full Name</label>
-            <input required className="input" value={form.fullName} onChange={(e) => setForm({ ...form, fullName: e.target.value })} />
+            <label htmlFor="addr-fullName" className="label">Full Name</label>
+            <input id="addr-fullName" required className="input" value={form.fullName} onChange={(e) => setForm({ ...form, fullName: e.target.value })} />
           </div>
           <div>
-            <label className="label">Phone</label>
-            <input required className="input" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
+            <label htmlFor="addr-phone" className="label">Phone</label>
+            <input id="addr-phone" required className="input" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
           </div>
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="label">State</label>
-              <select className="input" value={form.state} onChange={(e) => setForm({ ...form, state: e.target.value })}>
+              <label htmlFor="addr-state" className="label">State</label>
+              <select id="addr-state" className="input" value={form.state} onChange={(e) => setForm({ ...form, state: e.target.value })}>
                 {NIGERIAN_STATES.map((s) => <option key={s} value={s}>{s}</option>)}
               </select>
             </div>
             <div>
-              <label className="label">City / LGA</label>
-              <input required className="input" value={form.city} onChange={(e) => setForm({ ...form, city: e.target.value })} />
+              <label htmlFor="addr-city" className="label">City / LGA</label>
+              <input id="addr-city" required className="input" value={form.city} onChange={(e) => setForm({ ...form, city: e.target.value })} />
             </div>
           </div>
           <div>
-            <label className="label">Full Address</label>
-            <input required className="input" value={form.fullAddress} onChange={(e) => setForm({ ...form, fullAddress: e.target.value })} />
+            <label htmlFor="addr-fullAddress" className="label">Full Address</label>
+            <input id="addr-fullAddress" required className="input" value={form.fullAddress} onChange={(e) => setForm({ ...form, fullAddress: e.target.value })} />
           </div>
           <div>
-            <label className="label">Landmark (optional)</label>
-            <input className="input" value={form.landmark} onChange={(e) => setForm({ ...form, landmark: e.target.value })} />
+            <label htmlFor="addr-landmark" className="label">Landmark (optional)</label>
+            <input id="addr-landmark" className="input" value={form.landmark} onChange={(e) => setForm({ ...form, landmark: e.target.value })} />
           </div>
           <label className="flex items-center gap-2 text-sm">
             <input type="checkbox" checked={form.isDefault} onChange={(e) => setForm({ ...form, isDefault: e.target.checked })} />

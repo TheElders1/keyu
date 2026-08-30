@@ -84,7 +84,7 @@ export async function POST(req: Request) {
             return {
               productId: product.id,
               name: product.name,
-              image: product.images[0],
+              image: product.images[0] || "/placeholder.png",
               size: item.size,
               color: item.color,
               quantity: item.quantity,

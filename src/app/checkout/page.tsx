@@ -129,20 +129,20 @@ export default function CheckoutPage() {
             <h2 className="mb-4 text-lg font-semibold">Customer Information</h2>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
-                <label className="label">Full Name</label>
-                <input required className="input" value={form.customerName} onChange={(e) => updateField("customerName", e.target.value)} />
+                <label htmlFor="customerName" className="label">Full Name</label>
+                <input id="customerName" required className="input" value={form.customerName} onChange={(e) => updateField("customerName", e.target.value)} />
               </div>
               <div>
-                <label className="label">Email</label>
-                <input required type="email" className="input" value={form.customerEmail} onChange={(e) => updateField("customerEmail", e.target.value)} />
+                <label htmlFor="customerEmail" className="label">Email</label>
+                <input id="customerEmail" required type="email" className="input" value={form.customerEmail} onChange={(e) => updateField("customerEmail", e.target.value)} />
               </div>
               <div>
-                <label className="label">Phone Number</label>
-                <input required className="input" value={form.customerPhone} onChange={(e) => updateField("customerPhone", e.target.value)} />
+                <label htmlFor="customerPhone" className="label">Phone Number</label>
+                <input id="customerPhone" required className="input" value={form.customerPhone} onChange={(e) => updateField("customerPhone", e.target.value)} />
               </div>
               <div>
-                <label className="label">WhatsApp Number (optional)</label>
-                <input className="input" value={form.customerWhatsapp} onChange={(e) => updateField("customerWhatsapp", e.target.value)} />
+                <label htmlFor="customerWhatsapp" className="label">WhatsApp Number (optional)</label>
+                <input id="customerWhatsapp" className="input" value={form.customerWhatsapp} onChange={(e) => updateField("customerWhatsapp", e.target.value)} />
               </div>
             </div>
           </section>
@@ -151,26 +151,26 @@ export default function CheckoutPage() {
             <h2 className="mb-4 text-lg font-semibold">Delivery Information</h2>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
-                <label className="label">State</label>
-                <select className="input" value={form.state} onChange={(e) => updateField("state", e.target.value)}>
+                <label htmlFor="state" className="label">State</label>
+                <select id="state" className="input" value={form.state} onChange={(e) => updateField("state", e.target.value)}>
                   {NIGERIAN_STATES.map((s) => <option key={s} value={s}>{s}</option>)}
                 </select>
               </div>
               <div>
-                <label className="label">City / LGA</label>
-                <input required className="input" value={form.city} onChange={(e) => updateField("city", e.target.value)} />
+                <label htmlFor="city" className="label">City / LGA</label>
+                <input id="city" required className="input" value={form.city} onChange={(e) => updateField("city", e.target.value)} />
               </div>
               <div className="sm:col-span-2">
-                <label className="label">Full Delivery Address</label>
-                <input required className="input" value={form.fullAddress} onChange={(e) => updateField("fullAddress", e.target.value)} />
+                <label htmlFor="fullAddress" className="label">Full Delivery Address</label>
+                <input id="fullAddress" required className="input" value={form.fullAddress} onChange={(e) => updateField("fullAddress", e.target.value)} />
               </div>
               <div>
-                <label className="label">Landmark (optional)</label>
-                <input className="input" value={form.landmark} onChange={(e) => updateField("landmark", e.target.value)} />
+                <label htmlFor="landmark" className="label">Landmark (optional)</label>
+                <input id="landmark" className="input" value={form.landmark} onChange={(e) => updateField("landmark", e.target.value)} />
               </div>
               <div>
-                <label className="label">Delivery Instructions (optional)</label>
-                <input className="input" value={form.deliveryInstructions} onChange={(e) => updateField("deliveryInstructions", e.target.value)} />
+                <label htmlFor="deliveryInstructions" className="label">Delivery Instructions (optional)</label>
+                <input id="deliveryInstructions" className="input" value={form.deliveryInstructions} onChange={(e) => updateField("deliveryInstructions", e.target.value)} />
               </div>
             </div>
           </section>
@@ -205,8 +205,9 @@ export default function CheckoutPage() {
           </ul>
 
           <div>
-            <label className="label">Discount Code</label>
+            <label htmlFor="discountCode" className="label">Discount Code</label>
             <input
+              id="discountCode"
               className="input"
               placeholder="Enter code"
               value={form.discountCode}

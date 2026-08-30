@@ -30,8 +30,8 @@ export default function ForgotPasswordPage() {
       ) : (
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           <div>
-            <label className="label">Email</label>
-            <input required type="email" className="input" value={email} onChange={(e) => setEmail(e.target.value)} />
+            <label htmlFor="email" className="label">Email</label>
+            <input id="email" required type="email" className="input" value={email} onChange={(e) => setEmail(e.target.value)} />
           </div>
           <button type="submit" disabled={submitting} className="btn-primary w-full">
             {submitting ? "Sending..." : "Send Reset Link"}

@@ -53,25 +53,25 @@ export default function SignupPage() {
       <form onSubmit={handleSubmit} className="mt-6 space-y-4">
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="label">First Name</label>
-            <input required className="input" value={form.firstName} onChange={(e) => setForm({ ...form, firstName: e.target.value })} />
+            <label htmlFor="firstName" className="label">First Name</label>
+            <input id="firstName" required className="input" value={form.firstName} onChange={(e) => setForm({ ...form, firstName: e.target.value })} />
           </div>
           <div>
-            <label className="label">Last Name</label>
-            <input required className="input" value={form.lastName} onChange={(e) => setForm({ ...form, lastName: e.target.value })} />
+            <label htmlFor="lastName" className="label">Last Name</label>
+            <input id="lastName" required className="input" value={form.lastName} onChange={(e) => setForm({ ...form, lastName: e.target.value })} />
           </div>
         </div>
         <div>
-          <label className="label">Email</label>
-          <input required type="email" className="input" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
+          <label htmlFor="email" className="label">Email</label>
+          <input id="email" required type="email" className="input" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
         </div>
         <div>
-          <label className="label">Phone / WhatsApp Number</label>
-          <input required className="input" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
+          <label htmlFor="phone" className="label">Phone / WhatsApp Number</label>
+          <input id="phone" required className="input" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
         </div>
         <div>
-          <label className="label">Password</label>
-          <input required type="password" minLength={8} className="input" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} />
+          <label htmlFor="password" className="label">Password</label>
+          <input id="password" required type="password" minLength={8} className="input" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} />
         </div>
         {error && <p className="text-sm text-red-600">{error}</p>}
         <button type="submit" disabled={submitting} className="btn-primary w-full">

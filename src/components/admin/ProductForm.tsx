@@ -114,66 +114,66 @@ export default function ProductForm({
     <form onSubmit={handleSubmit} className="max-w-2xl space-y-4">
       <div className="grid grid-cols-2 gap-4">
         <div>
-          <label className="label">Name</label>
-          <input required className="input" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
+          <label htmlFor="prod-name" className="label">Name</label>
+          <input id="prod-name" required className="input" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
         </div>
         <div>
-          <label className="label">Slug (URL)</label>
-          <input required className="input" value={form.slug} onChange={(e) => setForm({ ...form, slug: e.target.value })} placeholder="e.g. oversized-vintage-tee" />
+          <label htmlFor="prod-slug" className="label">Slug (URL)</label>
+          <input id="prod-slug" required className="input" value={form.slug} onChange={(e) => setForm({ ...form, slug: e.target.value })} placeholder="e.g. oversized-vintage-tee" />
         </div>
       </div>
 
       <div>
-        <label className="label">Description</label>
-        <textarea required className="input" rows={3} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} />
+        <label htmlFor="prod-description" className="label">Description</label>
+        <textarea id="prod-description" required className="input" rows={3} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} />
       </div>
 
       <div className="grid grid-cols-2 gap-4">
         <div>
-          <label className="label">Material / Fabric</label>
-          <input required className="input" value={form.material} onChange={(e) => setForm({ ...form, material: e.target.value })} />
+          <label htmlFor="prod-material" className="label">Material / Fabric</label>
+          <input id="prod-material" required className="input" value={form.material} onChange={(e) => setForm({ ...form, material: e.target.value })} />
         </div>
         <div>
-          <label className="label">Category</label>
-          <select className="input" value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })}>
+          <label htmlFor="prod-category" className="label">Category</label>
+          <select id="prod-category" className="input" value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })}>
             {CATEGORY_LIST.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
           </select>
         </div>
       </div>
 
       <div>
-        <label className="label">Size Guide (optional)</label>
-        <input className="input" value={form.sizeGuide} onChange={(e) => setForm({ ...form, sizeGuide: e.target.value })} />
+        <label htmlFor="prod-sizeGuide" className="label">Size Guide (optional)</label>
+        <input id="prod-sizeGuide" className="input" value={form.sizeGuide} onChange={(e) => setForm({ ...form, sizeGuide: e.target.value })} />
       </div>
 
       <div className="grid grid-cols-2 gap-4">
         <div>
-          <label className="label">Price (₦)</label>
-          <input required type="number" min={0} className="input" value={form.price} onChange={(e) => setForm({ ...form, price: Number(e.target.value) })} />
+          <label htmlFor="prod-price" className="label">Price (₦)</label>
+          <input id="prod-price" required type="number" min={0} className="input" value={form.price} onChange={(e) => setForm({ ...form, price: Number(e.target.value) })} />
         </div>
         <div>
-          <label className="label">Discount Price (₦, optional)</label>
-          <input type="number" min={0} className="input" value={form.discountPrice ?? ""} onChange={(e) => setForm({ ...form, discountPrice: e.target.value ? Number(e.target.value) : null })} />
+          <label htmlFor="prod-discountPrice" className="label">Discount Price (₦, optional)</label>
+          <input id="prod-discountPrice" type="number" min={0} className="input" value={form.discountPrice ?? ""} onChange={(e) => setForm({ ...form, discountPrice: e.target.value ? Number(e.target.value) : null })} />
         </div>
       </div>
 
       <div>
-        <label className="label">Sizes (comma separated)</label>
-        <input required className="input" value={form.sizes} onChange={(e) => setForm({ ...form, sizes: e.target.value })} placeholder="M, L, XL, XXL" />
+        <label htmlFor="prod-sizes" className="label">Sizes (comma separated)</label>
+        <input id="prod-sizes" required className="input" value={form.sizes} onChange={(e) => setForm({ ...form, sizes: e.target.value })} placeholder="M, L, XL, XXL" />
       </div>
       <div>
-        <label className="label">Colours (comma separated)</label>
-        <input required className="input" value={form.colors} onChange={(e) => setForm({ ...form, colors: e.target.value })} placeholder="Black, Sand" />
+        <label htmlFor="prod-colors" className="label">Colours (comma separated)</label>
+        <input id="prod-colors" required className="input" value={form.colors} onChange={(e) => setForm({ ...form, colors: e.target.value })} placeholder="Black, Sand" />
       </div>
       <div>
-        <label className="label">Image URLs (comma separated)</label>
-        <textarea required className="input" rows={2} value={form.images} onChange={(e) => setForm({ ...form, images: e.target.value })} placeholder="https://.../image1.jpg, https://.../image2.jpg" />
+        <label htmlFor="prod-images" className="label">Image URLs (comma separated)</label>
+        <textarea id="prod-images" required className="input" rows={2} value={form.images} onChange={(e) => setForm({ ...form, images: e.target.value })} placeholder="https://.../image1.jpg, https://.../image2.jpg" />
         <p className="mt-1 text-xs text-neutral-500">Paste hosted image URLs. A dedicated image upload can be added later (e.g. Cloudinary).</p>
       </div>
 
       <div>
-        <label className="label">Stock Quantity</label>
-        <input required type="number" min={0} className="input max-w-[160px]" value={form.stock} onChange={(e) => setForm({ ...form, stock: Number(e.target.value) })} />
+        <label htmlFor="prod-stock" className="label">Stock Quantity</label>
+        <input id="prod-stock" required type="number" min={0} className="input max-w-[160px]" value={form.stock} onChange={(e) => setForm({ ...form, stock: Number(e.target.value) })} />
       </div>
 
       <div className="flex flex-wrap gap-4 text-sm">

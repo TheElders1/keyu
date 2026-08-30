@@ -63,8 +63,8 @@ function ResetPasswordForm() {
       <h1 className="text-2xl font-bold">Set a new password</h1>
       <form onSubmit={handleSubmit} className="mt-6 space-y-4">
         <div>
-          <label className="label">New Password</label>
-          <input required type="password" minLength={8} className="input" value={password} onChange={(e) => setPassword(e.target.value)} />
+          <label htmlFor="password" className="label">New Password</label>
+          <input id="password" required type="password" minLength={8} className="input" value={password} onChange={(e) => setPassword(e.target.value)} />
         </div>
         {error && <p className="text-sm text-red-600">{error}</p>}
         <button type="submit" disabled={submitting} className="btn-primary w-full">
