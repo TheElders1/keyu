@@ -91,7 +91,11 @@ web service together. Steps:
    service (`tumbler-stores`), both on the free tier.
 5. Click **Apply** / **Create**. Render provisions the database first, then builds the web
    service (`npm install && npx prisma generate && npx prisma migrate deploy && npm run
-   build`). This first build takes a few minutes.
+   db:seed && npm run build`). This first build takes a few minutes. The `db:seed` step runs
+   automatically on every build — it only ever upserts fixed demo data, so re-running it on
+   each deploy is safe and never duplicates anything. This matters because Render's **Shell**
+   tab (the usual way to run one-off commands like this) is a paid-plan feature, so the free
+   tier has no way to run it manually.
 6. Before (or right after) the first successful deploy, open the web service → **Environment**
    tab and fill in the variables marked "sync: false" in `render.yaml` — these are secrets
    Render can't generate for you:
@@ -105,13 +109,10 @@ web service together. Steps:
      (`.env.example` has the full list with descriptions.)
    `NEXTAUTH_SECRET` and `DATABASE_URL` are filled in automatically by the blueprint — leave
    those as-is.
-7. Saving environment variables triggers a redeploy automatically. Once it finishes, open the
-   service's **Shell** tab and run:
-   ```bash
-   npm run db:seed
-   ```
-   This creates the admin login, the demo customer login (`test@test.com` / `Test1234!`), and
-   sample products/shipping rates, so there's something to click through immediately.
+7. Saving environment variables triggers a redeploy automatically, which re-runs the build
+   command above — including the seed step, so the admin login, the demo customer login
+   (`test@test.com` / `Test1234!`), and sample products/shipping rates are ready without you
+   needing to run anything by hand.
 8. Visit the Render URL — that's the link to send for review.
 
 **Two free-tier things to expect:** the free web service spins down after 15 minutes of no
@@ -123,8 +124,8 @@ a short review window but not for anything long-lived.
 Postgres it talks to — so moving off Render's free database only means replacing the
 `DATABASE_URL` environment variable with Supabase's connection string (found in Supabase under
 Project Settings → Database → Connection string, using the "URI" / pooled format), then
-triggering a **Manual Deploy** on Render so `prisma migrate deploy` runs against the new
-database. No code changes needed. Run `npm run db:seed` once against the new database afterward
+triggering a **Manual Deploy** on Render so `prisma migrate deploy` and `db:seed` run against
+the new database automatically. No code changes needed, and nothing to run by hand afterward
 to repopulate it.
 
 **Moving to Vercel for the final production deploy:** Vercel is Next.js's own platform and a
