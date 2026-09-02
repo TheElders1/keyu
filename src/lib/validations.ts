@@ -69,10 +69,8 @@ export const productSchema = z.object({
   sizeGuide: z.string().optional(),
   price: z.number().int().positive(),
   discountPrice: z.number().int().positive().nullable().optional(),
+  gender: z.enum(["MEN", "WOMEN", "UNISEX"]),
   category: z.enum([
-    "MEN",
-    "WOMEN",
-    "UNISEX",
     "TSHIRTS",
     "HOODIES",
     "TROUSERS",

@@ -4,7 +4,6 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
 import { useCartStore } from "@/store/cart";
-import { whatsappLink } from "@/lib/site";
 
 interface Props {
   productId: string;
@@ -134,19 +133,9 @@ export default function ProductActions({
         </button>
       </div>
 
-      <div className="flex flex-col gap-3 sm:flex-row">
-        <button type="button" onClick={handleWishlist} disabled={wishlisting} className="btn-outline flex-1">
-          ♡ Save to Wishlist
-        </button>
-        <a
-          href={whatsappLink(`Hello Tumbler Stores, I'm interested in ordering ${name} (${size}${color ? `, ${color}` : ""}).`)}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn flex-1 border border-[#25D366] text-[#25D366] transition-colors hover:bg-[#25D366] hover:text-white"
-        >
-          WhatsApp Enquiry
-        </a>
-      </div>
+      <button type="button" onClick={handleWishlist} disabled={wishlisting} className="btn-outline w-full">
+        ♡ Save to Wishlist
+      </button>
       {wishlistMsg && <p className="text-sm text-neutral-600">{wishlistMsg}</p>}
     </div>
   );

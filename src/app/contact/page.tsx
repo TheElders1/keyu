@@ -1,4 +1,4 @@
-import { site, whatsappLink } from "@/lib/site";
+import { site } from "@/lib/site";
 import BrandHero from "@/components/BrandHero";
 
 export const metadata = { title: "Contact Us" };
@@ -13,10 +13,6 @@ export default function ContactPage() {
         <p className="text-neutral-600">We usually reply within a few hours during business hours.</p>
 
         <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <a href={whatsappLink("Hello Tumbler Stores, I have a question.")} target="_blank" rel="noopener noreferrer" className="card p-5 hover:border-accent">
-            <p className="font-semibold">WhatsApp</p>
-            <p className="text-sm text-neutral-600">Chat with us directly</p>
-          </a>
           <a href={`tel:${site.phone}`} className="card p-5 hover:border-accent">
             <p className="font-semibold">Phone</p>
             <p className="text-sm text-neutral-600">{site.phone}</p>

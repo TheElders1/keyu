@@ -5,7 +5,7 @@ import { useState } from "react";
 import { useSession, signOut } from "next-auth/react";
 import CartBadge from "@/components/CartBadge";
 import { site } from "@/lib/site";
-import { CATEGORY_LIST } from "@/lib/categories";
+import { CATEGORY_LIST, GENDER_LIST } from "@/lib/categories";
 
 export default function Header() {
   const { data: session } = useSession();
@@ -30,7 +30,12 @@ export default function Header() {
 
         <nav className="hidden flex-1 items-center justify-center gap-6 text-sm font-medium md:flex">
           <Link href="/shop" className="hover:text-accent">Shop All</Link>
-          {CATEGORY_LIST.slice(0, 5).map(([value, label]) => (
+          {GENDER_LIST.map(([value, label]) => (
+            <Link key={value} href={`/shop?gender=${value}`} className="hover:text-accent">
+              {label}
+            </Link>
+          ))}
+          {CATEGORY_LIST.slice(0, 2).map(([value, label]) => (
             <Link key={value} href={`/shop?category=${value}`} className="hover:text-accent">
               {label}
             </Link>
@@ -84,6 +89,18 @@ export default function Header() {
           <Link href="/shop" className="block py-2 text-sm font-medium" onClick={() => setMenuOpen(false)}>
             Shop All
           </Link>
+          <p className="mt-2 text-xs font-semibold uppercase text-neutral-400">Shop By</p>
+          {GENDER_LIST.map(([value, label]) => (
+            <Link
+              key={value}
+              href={`/shop?gender=${value}`}
+              className="block py-2 text-sm font-medium"
+              onClick={() => setMenuOpen(false)}
+            >
+              {label}
+            </Link>
+          ))}
+          <p className="mt-2 text-xs font-semibold uppercase text-neutral-400">Category</p>
           {CATEGORY_LIST.map(([value, label]) => (
             <Link
               key={value}

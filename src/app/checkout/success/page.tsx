@@ -3,7 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { verifyTransaction } from "@/lib/paystack";
 import { markOrderPaidByReference } from "@/lib/order-status";
 import { formatNaira } from "@/lib/money";
-import { site, whatsappLink } from "@/lib/site";
+import { site } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 
@@ -73,12 +73,10 @@ export default async function CheckoutSuccessPage({ searchParams }: Props) {
           <p><strong>Account Number:</strong> {site.bank.accountNumber}</p>
         </div>
         <a
-          href={whatsappLink(`Hello Tumbler Stores, I just made a bank transfer for order ${order.orderNumber} (${formatNaira(order.total)}). Here is my payment receipt.`)}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn-primary mt-6 inline-flex bg-[#25D366] hover:bg-[#1ebc59]"
+          href={`mailto:${site.email}?subject=${encodeURIComponent(`Payment receipt for order ${order.orderNumber}`)}`}
+          className="btn-primary mt-6 inline-flex"
         >
-          Send Receipt on WhatsApp
+          Send Receipt by Email
         </a>
         <p className="mt-3 text-xs text-neutral-500">
           Your order status will be updated to Paid once we confirm your transfer.

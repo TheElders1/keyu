@@ -29,7 +29,7 @@ export default function ShippingPolicyPage() {
           <h2 className="text-lg font-semibold text-neutral-900">Failed or Delayed Deliveries</h2>
           <p>
             If a delivery attempt fails because we could not reach you, our support team will
-            contact you via WhatsApp or phone to reschedule.
+            contact you by phone to reschedule.
           </p>
         </div>
       </div>

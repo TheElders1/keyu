@@ -19,7 +19,7 @@ export default function ReturnsPolicyPage() {
           <p>Underwear and accessories cannot be returned for hygiene reasons, unless faulty.</p>
           <h2 className="text-lg font-semibold text-neutral-900">How to Start a Return</h2>
           <p>
-            Message us on WhatsApp or email with your order number and reason for return. We&apos;ll
+            Email us with your order number and reason for return. We&apos;ll
             guide you through the next steps.
           </p>
           <h2 className="text-lg font-semibold text-neutral-900">Refunds</h2>

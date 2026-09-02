@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { CATEGORY_LIST } from "@/lib/categories";
+import { CATEGORY_LIST, GENDER_LIST } from "@/lib/categories";
 
 export interface ProductFormValues {
   id?: string;
@@ -13,6 +13,7 @@ export interface ProductFormValues {
   sizeGuide: string;
   price: number;
   discountPrice: number | null;
+  gender: string;
   category: string;
   sizes: string;
   colors: string;
@@ -32,6 +33,7 @@ const emptyValues: ProductFormValues = {
   sizeGuide: "",
   price: 0,
   discountPrice: null,
+  gender: "UNISEX",
   category: "TSHIRTS",
   sizes: "",
   colors: "",
@@ -79,6 +81,7 @@ export default function ProductForm({
       sizeGuide: form.sizeGuide || undefined,
       price: Number(form.price),
       discountPrice: form.discountPrice ? Number(form.discountPrice) : null,
+      gender: form.gender,
       category: form.category,
       sizes: fromCsv(form.sizes),
       colors: fromCsv(form.colors),
@@ -134,11 +137,18 @@ export default function ProductForm({
           <input id="prod-material" required className="input" value={form.material} onChange={(e) => setForm({ ...form, material: e.target.value })} />
         </div>
         <div>
-          <label htmlFor="prod-category" className="label">Category</label>
-          <select id="prod-category" className="input" value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })}>
-            {CATEGORY_LIST.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+          <label htmlFor="prod-gender" className="label">Gender</label>
+          <select id="prod-gender" className="input" value={form.gender} onChange={(e) => setForm({ ...form, gender: e.target.value })}>
+            {GENDER_LIST.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
           </select>
         </div>
+      </div>
+
+      <div>
+        <label htmlFor="prod-category" className="label">Category</label>
+        <select id="prod-category" className="input" value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })}>
+          {CATEGORY_LIST.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+        </select>
       </div>
 
       <div>

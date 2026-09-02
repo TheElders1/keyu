@@ -1,7 +1,8 @@
-import { Prisma, Category } from "@prisma/client";
+import { Prisma, Category, Gender } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import ProductCard from "@/components/ProductCard";
-import { CATEGORY_LIST, CATEGORY_LABELS } from "@/lib/categories";
+import BrandWatermark from "@/components/BrandWatermark";
+import { CATEGORY_LIST, CATEGORY_LABELS, GENDER_LIST, GENDER_LABELS } from "@/lib/categories";
 import Link from "next/link";
 
 export const dynamic = "force-dynamic";
@@ -10,6 +11,7 @@ export const metadata = { title: "Shop All" };
 
 interface ShopPageProps {
   searchParams: {
+    gender?: string;
     category?: string;
     q?: string;
     size?: string;
@@ -21,10 +23,13 @@ interface ShopPageProps {
 }
 
 export default async function ShopPage({ searchParams }: ShopPageProps) {
-  const { category, q, size, color, minPrice, maxPrice, sort } = searchParams;
+  const { gender, category, q, size, color, minPrice, maxPrice, sort } = searchParams;
 
   const where: Prisma.ProductWhereInput = { isActive: true };
 
+  if (gender && gender in GENDER_LABELS) {
+    where.gender = gender as Gender;
+  }
   if (category && category in CATEGORY_LABELS) {
     where.category = category as Category;
   }
@@ -55,7 +60,7 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
 
   function buildHref(overrides: Record<string, string | undefined>) {
     const params = new URLSearchParams();
-    const merged = { category, q, size, color, minPrice, maxPrice, sort, ...overrides };
+    const merged = { gender, category, q, size, color, minPrice, maxPrice, sort, ...overrides };
     Object.entries(merged).forEach(([k, v]) => {
       if (v) params.set(k, v);
     });
@@ -65,6 +70,7 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
 
   return (
     <div className="container-page py-8">
+      <BrandWatermark />
       <h1 className="text-2xl font-bold">Shop All</h1>
 
       <form className="mt-4 flex flex-wrap items-center gap-3" action="/shop" method="get">
@@ -75,12 +81,34 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
           placeholder="Search products..."
           className="input max-w-xs"
         />
+        {gender && <input type="hidden" name="gender" value={gender} />}
         {category && <input type="hidden" name="category" value={category} />}
         <button type="submit" className="btn-secondary">Search</button>
       </form>
 
       <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-[220px_1fr]">
         <aside className="space-y-6">
+          <div>
+            <h3 className="mb-2 font-semibold">Shop By</h3>
+            <ul className="space-y-1 text-sm">
+              <li>
+                <Link href={buildHref({ gender: undefined })} className={!gender ? "font-semibold text-accent" : "text-neutral-600 hover:text-accent"}>
+                  Everyone
+                </Link>
+              </li>
+              {GENDER_LIST.map(([value, label]) => (
+                <li key={value}>
+                  <Link
+                    href={buildHref({ gender: value })}
+                    className={gender === value ? "font-semibold text-accent" : "text-neutral-600 hover:text-accent"}
+                  >
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
           <div>
             <h3 className="mb-2 font-semibold">Category</h3>
             <ul className="space-y-1 text-sm">

@@ -2,7 +2,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { formatNaira } from "@/lib/money";
-import { CATEGORY_LABELS } from "@/lib/categories";
+import { CATEGORY_LABELS, GENDER_LABELS } from "@/lib/categories";
 import ProductActions from "@/components/ProductActions";
 import ProductCard from "@/components/ProductCard";
 
@@ -52,7 +52,9 @@ export default async function ProductPage({ params }: { params: { slug: string }
         </div>
 
         <div>
-          <p className="text-sm font-medium text-accent">{CATEGORY_LABELS[product.category]}</p>
+          <p className="text-sm font-medium text-accent">
+            {GENDER_LABELS[product.gender]} · {CATEGORY_LABELS[product.category]}
+          </p>
           <h1 className="mt-1 text-3xl font-bold">{product.name}</h1>
 
           <div className="mt-3 flex items-center gap-3">

@@ -25,7 +25,7 @@ const FAQS = [
   },
   {
     q: "I need help with my order, who do I contact?",
-    a: "Message us on WhatsApp or email us — details on our Contact page.",
+    a: "Email us — details on our Contact page.",
   },
 ];
 

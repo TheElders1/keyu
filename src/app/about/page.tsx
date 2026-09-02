@@ -20,7 +20,7 @@ export default function AboutPage() {
           </p>
           <p>
             Have a question about an order, a product, or just want to say hi? Reach us anytime
-            on WhatsApp or through our <a href="/contact" className="text-accent underline">Contact page</a>.
+            through our <a href="/contact" className="text-accent underline">Contact page</a>.
           </p>
         </div>
       </div>

@@ -1,4 +1,4 @@
-import { PrismaClient, Category } from "@prisma/client";
+import { PrismaClient, Category, Gender } from "@prisma/client";
 import bcrypt from "bcryptjs";
 
 const prisma = new PrismaClient();
@@ -13,6 +13,7 @@ const products = [
     sizeGuide: "Runs true to size. Size up for an extra baggy fit.",
     price: 32000,
     discountPrice: 28000,
+    gender: Gender.UNISEX,
     category: Category.TSHIRTS,
     sizes: ["M", "L", "XL", "XXL"],
     colors: ["Black", "Sand"],
@@ -33,6 +34,7 @@ const products = [
     sizeGuide: "Oversized fit. True to size for a relaxed look.",
     price: 45000,
     discountPrice: null,
+    gender: Gender.UNISEX,
     category: Category.HOODIES,
     sizes: ["S", "M", "L", "XL"],
     colors: ["Grey", "Black", "Navy"],
@@ -53,6 +55,7 @@ const products = [
     sizeGuide: "True to size. Check waist measurement in size guide.",
     price: 38000,
     discountPrice: 33000,
+    gender: Gender.MEN,
     category: Category.TROUSERS,
     sizes: ["30", "32", "34", "36"],
     colors: ["Khaki", "Black"],
@@ -71,6 +74,7 @@ const products = [
     sizeGuide: "Slim through the hip and thigh. Size up for a relaxed fit.",
     price: 30000,
     discountPrice: null,
+    gender: Gender.MEN,
     category: Category.JEANS,
     sizes: ["30", "32", "34", "36", "38"],
     colors: ["Dark Blue", "Black"],
@@ -89,6 +93,7 @@ const products = [
     sizeGuide: "True to size.",
     price: 65000,
     discountPrice: 55000,
+    gender: Gender.MEN,
     category: Category.JACKETS,
     sizes: ["M", "L", "XL"],
     colors: ["Black/Red"],
@@ -107,6 +112,7 @@ const products = [
     sizeGuide: "Order your usual shoe size.",
     price: 27000,
     discountPrice: null,
+    gender: Gender.UNISEX,
     category: Category.SHOES,
     sizes: ["40", "41", "42", "43", "44"],
     colors: ["White", "Black"],
@@ -125,6 +131,7 @@ const products = [
     sizeGuide: "One size.",
     price: 22000,
     discountPrice: 18000,
+    gender: Gender.WOMEN,
     category: Category.ACCESSORIES,
     sizes: ["One Size"],
     colors: ["Black", "Brown"],
@@ -133,6 +140,25 @@ const products = [
     ],
     stock: 15,
     isBestSeller: true,
+  },
+  {
+    slug: "high-waist-straight-jeans",
+    name: "High-Waist Straight Jeans",
+    description:
+      "A high-waist, straight-leg cut in rigid denim that holds its shape and pairs equally well with a fitted top or an oversized layer. Built to be the one pair you reach for on repeat.",
+    material: "99% cotton, 1% elastane",
+    sizeGuide: "True to size through the waist. Straight through the hip and leg.",
+    price: 34000,
+    discountPrice: null,
+    gender: Gender.WOMEN,
+    category: Category.JEANS,
+    sizes: ["28", "30", "32", "34"],
+    colors: ["Light Blue", "Black"],
+    images: [
+      "https://images.unsplash.com/photo-1582418702059-97ebafb35d09?w=1200",
+    ],
+    stock: 22,
+    isNewArrival: true,
   },
 ];
 

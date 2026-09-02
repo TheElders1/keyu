@@ -1,9 +1,14 @@
-import { Category } from "@prisma/client";
+import { Category, Gender } from "@prisma/client";
 
-export const CATEGORY_LABELS: Record<Category, string> = {
+export const GENDER_LABELS: Record<Gender, string> = {
   MEN: "Men",
   WOMEN: "Women",
   UNISEX: "Unisex",
+};
+
+export const GENDER_LIST = Object.entries(GENDER_LABELS) as [Gender, string][];
+
+export const CATEGORY_LABELS: Record<Category, string> = {
   TSHIRTS: "T-Shirts",
   HOODIES: "Hoodies",
   TROUSERS: "Trousers",

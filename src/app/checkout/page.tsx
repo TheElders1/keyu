@@ -6,7 +6,7 @@ import { useSession } from "next-auth/react";
 import Link from "next/link";
 import { useCartStore } from "@/store/cart";
 import { formatNaira } from "@/lib/money";
-import { NIGERIAN_STATES, site } from "@/lib/site";
+import { NIGERIAN_STATES } from "@/lib/site";
 
 interface Quote {
   shippingFee: number;
@@ -244,9 +244,6 @@ export default function CheckoutPage() {
           <button type="submit" disabled={submitting} className="btn-primary w-full">
             {submitting ? "Processing..." : "Place Order"}
           </button>
-          <p className="text-center text-xs text-neutral-500">
-            Questions? <a className="underline" href={`https://wa.me/${site.whatsappNumber}`} target="_blank" rel="noopener noreferrer">Chat with us on WhatsApp</a>
-          </p>
         </div>
       </form>
     </div>

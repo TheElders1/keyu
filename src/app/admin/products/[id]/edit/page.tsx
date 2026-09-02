@@ -22,6 +22,7 @@ export default async function EditProductPage({ params }: { params: { id: string
             sizeGuide: product.sizeGuide ?? "",
             price: product.price,
             discountPrice: product.discountPrice,
+            gender: product.gender,
             category: product.category,
             sizesArr: product.sizes,
             colorsArr: product.colors,

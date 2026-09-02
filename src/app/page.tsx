@@ -3,7 +3,7 @@ import { prisma } from "@/lib/prisma";
 import ProductCard from "@/components/ProductCard";
 import Testimonials from "@/components/Testimonials";
 import BrandHero from "@/components/BrandHero";
-import { CATEGORY_LIST } from "@/lib/categories";
+import { CATEGORY_LIST, GENDER_LIST } from "@/lib/categories";
 
 export const dynamic = "force-dynamic";
 
@@ -38,7 +38,16 @@ export default async function HomePage() {
 
       <section className="container-page py-10">
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
-          {CATEGORY_LIST.slice(0, 5).map(([value, label]) => (
+          {GENDER_LIST.map(([value, label]) => (
+            <Link
+              key={value}
+              href={`/shop?gender=${value}`}
+              className="card flex items-center justify-center py-6 text-sm font-semibold hover:border-accent hover:text-accent"
+            >
+              {label}
+            </Link>
+          ))}
+          {CATEGORY_LIST.slice(0, 2).map(([value, label]) => (
             <Link
               key={value}
               href={`/shop?category=${value}`}

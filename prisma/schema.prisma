@@ -33,10 +33,13 @@ enum DiscountType {
   FIXED
 }
 
-enum Category {
+enum Gender {
   MEN
   WOMEN
   UNISEX
+}
+
+enum Category {
   TSHIRTS
   HOODIES
   TROUSERS
@@ -92,6 +95,7 @@ model Product {
   sizeGuide       String?
   price           Int // in Naira (kobo handled at payment time)
   discountPrice   Int?
+  gender          Gender     @default(UNISEX)
   category        Category
   sizes           String[]
   colors          String[]
