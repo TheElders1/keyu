@@ -47,7 +47,10 @@ npm run dev
 ```
 
 Visit `http://localhost:3000`. Seeded admin login: `admin@tumblerstores.ng` / `Admin123!`
-— **change this password before going live.**
+— **change this password before going live.** A demo customer login (`test@test.com` /
+`Test1234!`, pre-verified) is also seeded so reviewers can log in without going through
+signup/email verification — **remove or change this account before real customers use the
+site** (see "Deploying to Render" below).
 
 ## Required environment variables
 
@@ -73,6 +76,61 @@ https://<your-domain>/api/paystack/webhook
 This is what automatically flips an order to `PAID` the moment a payment succeeds — no manual
 checking required. The checkout success page also re-verifies the transaction as a fast
 fallback in case the webhook is delayed.
+
+## Deploying to Render
+
+This repo includes a `render.yaml` Blueprint that provisions a free Postgres database and a
+web service together. Steps:
+
+1. **Push this repo to GitHub** (already done if you're reading this from the repo).
+2. **Sign up / log in at [render.com](https://render.com)** and connect your GitHub account
+   when prompted, authorizing access to the `keyu` repository.
+3. Click **New +** (top right) → **Blueprint**.
+4. Select the `keyu` repository and the branch to deploy (`main`). Render will detect
+   `render.yaml` and show you a plan: one Postgres database (`tumbler-stores-db`) and one web
+   service (`tumbler-stores`), both on the free tier.
+5. Click **Apply** / **Create**. Render provisions the database first, then builds the web
+   service (`npm install && npx prisma generate && npx prisma migrate deploy && npm run
+   build`). This first build takes a few minutes.
+6. Before (or right after) the first successful deploy, open the web service → **Environment**
+   tab and fill in the variables marked "sync: false" in `render.yaml` — these are secrets
+   Render can't generate for you:
+   - `NEXTAUTH_URL` and `NEXT_PUBLIC_SITE_URL` — both set to your Render URL, e.g.
+     `https://tumbler-stores.onrender.com` (shown at the top of the service page once created).
+   - `PAYSTACK_SECRET_KEY` / `NEXT_PUBLIC_PAYSTACK_PUBLIC_KEY` — from the Paystack dashboard.
+     Use **test** keys for the client-review deploy; only switch to live keys once you're ready
+     to accept real payments (and set the webhook, see above).
+   - `NEXT_PUBLIC_WHATSAPP_NUMBER`, `NEXT_PUBLIC_BUSINESS_PHONE`, `NEXT_PUBLIC_BUSINESS_EMAIL`,
+     `NEXT_PUBLIC_INSTAGRAM_URL`, `NEXT_PUBLIC_TIKTOK_URL`, and the `NEXT_PUBLIC_BANK_*` values.
+     (`.env.example` has the full list with descriptions.)
+   `NEXTAUTH_SECRET` and `DATABASE_URL` are filled in automatically by the blueprint — leave
+   those as-is.
+7. Saving environment variables triggers a redeploy automatically. Once it finishes, open the
+   service's **Shell** tab and run:
+   ```bash
+   npm run db:seed
+   ```
+   This creates the admin login, the demo customer login (`test@test.com` / `Test1234!`), and
+   sample products/shipping rates, so there's something to click through immediately.
+8. Visit the Render URL — that's the link to send for review.
+
+**Two free-tier things to expect:** the free web service spins down after 15 minutes of no
+traffic, so the *first* request after a quiet period can take 30–60 seconds to wake up (normal,
+not broken — just refresh). The free Postgres database expires after 30 days, which is fine for
+a short review window but not for anything long-lived.
+
+**Swapping in Supabase later:** Supabase is just managed Postgres, and Prisma doesn't care which
+Postgres it talks to — so moving off Render's free database only means replacing the
+`DATABASE_URL` environment variable with Supabase's connection string (found in Supabase under
+Project Settings → Database → Connection string, using the "URI" / pooled format), then
+triggering a **Manual Deploy** on Render so `prisma migrate deploy` runs against the new
+database. No code changes needed. Run `npm run db:seed` once against the new database afterward
+to repopulate it.
+
+**Moving to Vercel for the final production deploy:** Vercel is Next.js's own platform and a
+natural landing spot once the client signs off. The same environment variables apply; Vercel
+doesn't host Postgres itself, so you'd point `DATABASE_URL` at whichever database ends up being
+permanent (Supabase, Render's paid Postgres, or otherwise) rather than Render's free one.
 
 ## What's stubbed / needs finishing before launch
 

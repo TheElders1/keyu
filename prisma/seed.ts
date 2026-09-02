@@ -184,6 +184,23 @@ async function main() {
     },
   });
 
+  // Demo login for client review — pre-verified so no email step is needed.
+  // Remove or change this account before opening the site to real customers.
+  const testPassword = await bcrypt.hash("Test1234!", 10);
+  await prisma.user.upsert({
+    where: { email: "test@test.com" },
+    update: {},
+    create: {
+      firstName: "Test",
+      lastName: "Customer",
+      email: "test@test.com",
+      phone: "+2348011111111",
+      password: testPassword,
+      role: "CUSTOMER",
+      emailVerified: true,
+    },
+  });
+
   for (const product of products) {
     await prisma.product.upsert({
       where: { slug: product.slug },
@@ -220,7 +237,9 @@ async function main() {
     },
   });
 
-  console.log("Seed complete. Admin login: admin@tumblerstores.ng / Admin123!");
+  console.log("Seed complete.");
+  console.log("Admin login: admin@tumblerstores.ng / Admin123!");
+  console.log("Demo customer login: test@test.com / Test1234!");
 }
 
 main()
