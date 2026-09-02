@@ -43,7 +43,7 @@ export default function SignupPage() {
           <p className="mt-3 text-neutral-200">
             You&apos;ve unlocked FREE SHIPPING on your first order. We&apos;ve sent a verification link to <strong>{form.email}</strong> — please verify your email before logging in.
           </p>
-          <Link href="/login" className="btn-primary mt-6 inline-flex bg-accent hover:bg-accent/90">Go to Login</Link>
+          <Link href="/login" className="btn mt-6 inline-flex bg-accent text-white hover:bg-accent/90">Go to Login</Link>
         </div>
       </BrandHero>
     );

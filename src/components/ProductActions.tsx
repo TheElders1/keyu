@@ -142,7 +142,7 @@ export default function ProductActions({
           href={whatsappLink(`Hello Tumbler Stores, I'm interested in ordering ${name} (${size}${color ? `, ${color}` : ""}).`)}
           target="_blank"
           rel="noopener noreferrer"
-          className="btn-outline flex-1 border-[#25D366] text-[#25D366] hover:bg-[#25D366]/10"
+          className="btn flex-1 border border-[#25D366] text-[#25D366] transition-colors hover:bg-[#25D366] hover:text-white"
         >
           WhatsApp Enquiry
         </a>

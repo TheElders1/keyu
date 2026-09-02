@@ -26,10 +26,10 @@ export default async function HomePage() {
             Fresh streetwear and everyday fashion, curated for Nigeria. Free shipping on your first order.
           </p>
           <div className="mt-8 flex justify-center gap-3">
-            <Link href="/shop" className="btn-primary bg-accent hover:bg-accent/90">
+            <Link href="/shop" className="btn bg-accent text-white hover:bg-accent/90">
               Shop Now
             </Link>
-            <Link href="/signup" className="btn-outline border-white text-white hover:bg-white/10">
+            <Link href="/signup" className="btn border-2 border-white bg-transparent text-white hover:bg-white hover:text-accent">
               Get Free Shipping
             </Link>
           </div>
@@ -68,7 +68,7 @@ export default async function HomePage() {
           <p className="mx-auto mt-2 max-w-xl text-white/90">
             Create an account and your first completed order ships free, anywhere in Nigeria.
           </p>
-          <Link href="/signup" className="btn-primary mt-5 inline-flex bg-white text-accent hover:bg-neutral-100">
+          <Link href="/signup" className="btn mt-5 inline-flex bg-white text-accent hover:bg-neutral-100">
             Sign Up Free
           </Link>
         </div>
