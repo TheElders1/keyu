@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import BrandHero from "@/components/BrandHero";
 
 export default function SignupPage() {
   const router = useRouter();
@@ -36,13 +37,15 @@ export default function SignupPage() {
 
   if (done) {
     return (
-      <div className="container-page max-w-md py-16 text-center">
-        <h1 className="text-2xl font-bold">🎁 Welcome to Tumbler Stores!</h1>
-        <p className="mt-3 text-neutral-600">
-          You&apos;ve unlocked FREE SHIPPING on your first order. We&apos;ve sent a verification link to <strong>{form.email}</strong> — please verify your email before logging in.
-        </p>
-        <Link href="/login" className="btn-primary mt-6 inline-flex">Go to Login</Link>
-      </div>
+      <BrandHero className="min-h-[70vh] py-16">
+        <div className="mx-auto max-w-md rounded-2xl bg-black/50 p-8 text-center backdrop-blur-sm">
+          <h1 className="text-2xl font-bold text-white">🎁 Welcome to Tumbler Stores!</h1>
+          <p className="mt-3 text-neutral-200">
+            You&apos;ve unlocked FREE SHIPPING on your first order. We&apos;ve sent a verification link to <strong>{form.email}</strong> — please verify your email before logging in.
+          </p>
+          <Link href="/login" className="btn-primary mt-6 inline-flex bg-accent hover:bg-accent/90">Go to Login</Link>
+        </div>
+      </BrandHero>
     );
   }
 

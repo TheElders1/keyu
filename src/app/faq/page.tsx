@@ -1,3 +1,5 @@
+import BrandHero from "@/components/BrandHero";
+
 export const metadata = { title: "FAQ" };
 
 const FAQS = [
@@ -29,15 +31,19 @@ const FAQS = [
 
 export default function FaqPage() {
   return (
-    <div className="container-page max-w-2xl py-12">
-      <h1 className="text-3xl font-bold">Frequently Asked Questions</h1>
-      <div className="mt-8 divide-y divide-neutral-200">
-        {FAQS.map((item) => (
-          <div key={item.q} className="py-4">
-            <p className="font-semibold">{item.q}</p>
-            <p className="mt-1 text-sm text-neutral-600">{item.a}</p>
-          </div>
-        ))}
+    <div>
+      <BrandHero className="h-56 sm:h-72">
+        <h1 className="text-center text-3xl font-bold text-white sm:text-4xl">Frequently Asked Questions</h1>
+      </BrandHero>
+      <div className="container-page max-w-2xl py-12">
+        <div className="divide-y divide-neutral-200">
+          {FAQS.map((item) => (
+            <div key={item.q} className="py-4">
+              <p className="font-semibold">{item.q}</p>
+              <p className="mt-1 text-sm text-neutral-600">{item.a}</p>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );
