@@ -1,8 +1,8 @@
 import Link from "next/link";
-import Image from "next/image";
 import { prisma } from "@/lib/prisma";
 import ProductCard from "@/components/ProductCard";
 import Testimonials from "@/components/Testimonials";
+import BrandHero from "@/components/BrandHero";
 import { CATEGORY_LIST } from "@/lib/categories";
 
 export const dynamic = "force-dynamic";
@@ -17,15 +17,8 @@ export default async function HomePage() {
 
   return (
     <div>
-      <section className="relative flex min-h-[70vh] items-center justify-center overflow-hidden bg-brand text-white">
-        <Image
-          src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=1600"
-          alt="Tumbler Stores fashion"
-          fill
-          priority
-          className="object-cover opacity-50"
-        />
-        <div className="relative z-10 mx-auto max-w-2xl px-4 text-center">
+      <BrandHero className="min-h-[70vh] text-white">
+        <div className="mx-auto max-w-2xl text-center">
           <h1 className="text-4xl font-extrabold tracking-tight sm:text-6xl">
             Wear What Moves You
           </h1>
@@ -41,7 +34,7 @@ export default async function HomePage() {
             </Link>
           </div>
         </div>
-      </section>
+      </BrandHero>
 
       <section className="container-page py-10">
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
