@@ -19,6 +19,9 @@ export default function Footer() {
             <a href={site.tiktokUrl} target="_blank" rel="noopener noreferrer" className="text-neutral-500 hover:text-accent" aria-label="TikTok">
               TikTok
             </a>
+            <a href={site.twitterUrl} target="_blank" rel="noopener noreferrer" className="text-neutral-500 hover:text-accent" aria-label="X (Twitter)">
+              X
+            </a>
           </div>
         </div>
 

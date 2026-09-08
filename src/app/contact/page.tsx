@@ -25,6 +25,10 @@ export default function ContactPage() {
             <p className="font-semibold">Instagram</p>
             <p className="text-sm text-neutral-600">Follow for new arrivals</p>
           </a>
+          <a href={site.twitterUrl} target="_blank" rel="noopener noreferrer" className="card p-5 hover:border-accent">
+            <p className="font-semibold">X (Twitter)</p>
+            <p className="text-sm text-neutral-600">Follow for updates</p>
+          </a>
         </div>
 
         <div className="mt-8 text-sm text-neutral-600">

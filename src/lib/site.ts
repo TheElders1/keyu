@@ -6,6 +6,7 @@ export const site = {
   email: process.env.NEXT_PUBLIC_BUSINESS_EMAIL || "hello@tumblerstores.ng",
   instagramUrl: process.env.NEXT_PUBLIC_INSTAGRAM_URL || "#",
   tiktokUrl: process.env.NEXT_PUBLIC_TIKTOK_URL || "#",
+  twitterUrl: process.env.NEXT_PUBLIC_TWITTER_URL || "#",
   bank: {
     accountName: process.env.NEXT_PUBLIC_BANK_ACCOUNT_NAME || "Tumbler Stores",
     bankName: process.env.NEXT_PUBLIC_BANK_NAME || "Your Bank",
